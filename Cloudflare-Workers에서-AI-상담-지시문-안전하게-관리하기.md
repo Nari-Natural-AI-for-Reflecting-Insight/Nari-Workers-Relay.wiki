@@ -40,6 +40,7 @@ wrangler kv key put \
   daily_psychology_check_instructions \
   --path=./daily_psychology_check_instructions_kv.md \
   --metadata='{"version":"2025-08-09","lang":"ko"}'
+  --remote
 ```
 
 - `--path` 옵션을 쓰면 파일 내용을 그대로 KV 값으로 저장해요.
