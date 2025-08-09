@@ -13,18 +13,17 @@ Cloudflare Workers KV를 사용하면 이러한 긴 지시문을 안전하게 �
 프로젝트 루트(`wrangler.toml`이 있는 위치)에서 다음 명령을 실행해요.
 
 ```bash
-wrangler kv namespace create DAILY_PSYCHOLOGY_CHECK_INSTRUCTIONS_KV
+wrangler kv namespace create NARI_KV
 ```
 
-실행하면 id와 preview_id가 나오는데, 이 값을 다음 단계에서 wrangler.toml에 넣어야 해요.
+실행하면 id가 나오는데, 이 값을 다음 단계에서 wrangler.toml에 넣어야 해요.
 
 ## 2. wrangler.toml에 KV 바인딩 추가하기
 
 ```toml
 [[kv_namespaces]]
-binding = "DAILY_PSYCHOLOGY_CHECK_INSTRUCTIONS_KV"
+binding = "NARI_KV"
 id = "<개발용 id>"
-preview_id = "<개발용 id>"
 ```
 
 - binding 값은 Worker 코드에서 사용하는 이름이에요.
@@ -37,8 +36,8 @@ preview_id = "<개발용 id>"
 
 ```bash
 wrangler kv key put \
-  --binding=DAILY_PSYCHOLOGY_CHECK_INSTRUCTIONS_KV \
-  daily_psychology_check_instructions_kv \
+  --binding=NARI_KV \
+  daily_psychology_check_instructions \
   --path=./daily_psychology_check_instructions_kv.md \
   --metadata='{"version":"2025-08-09","lang":"ko"}'
 ```
@@ -50,13 +49,13 @@ wrangler kv key put \
 
 ```typescript
 interface Env {
-  DAILY_PSYCHOLOGY_CHECK_INSTRUCTIONS_KV: KVNamespace;
+  NARI_KV: KVNamespace;
 }
 
 export default {
   async fetch(req: Request, env: Env) {
-    const instruction = await env.DAILY_PSYCHOLOGY_CHECK_INSTRUCTIONS_KV.get(
-      "daily_psychology_check_instructions_kv",
+    const instruction = await env.NARI_KV.get(
+      "daily_psychology_check_instructions",
       "text"
     );
 
